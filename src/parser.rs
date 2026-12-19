@@ -48,7 +48,7 @@ fn read_i32(c: &mut Cursor<&[u8]>) -> Result<i32, ParseError> {
     c.read_exact(&mut b)
         .map_err(|_| ParseError::UnexpectedEof)?;
 
-    Ok(i32::from_be_bytes(b.try_into().unwrap()))
+    Ok(i32::from_be_bytes(b))
 }
 
 fn read_i64(c: &mut Cursor<&[u8]>) -> Result<i64, ParseError> {
